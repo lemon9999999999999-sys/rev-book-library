@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#2b1d14">
+<title>مكتبة الورّاق</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/reader.css">
+</head>
+<body>
+
+<!-- ============ المكتبة ============ -->
+<div id="library" class="view active">
+  <header class="hero">
+    <div class="hero-top">
+      <div class="logo">📚 <span>مكتبة الورّاق</span></div>
+      <button id="btnTheme" class="icon-btn" aria-label="الوضع الليلي">🌙</button>
+    </div>
+    <p class="tagline">اختر كتابك، وقلّب صفحاته بإصبعك كأنه بين يديك</p>
+    <div class="search-box">
+      <span>🔍</span>
+      <input id="search" type="search" placeholder="ابحث عن كتاب أو مؤلف…" autocomplete="off">
+    </div>
+  </header>
+
+  <section id="continueBox" class="continue hidden"></section>
+
+  <nav id="filters" class="filters"></nav>
+
+  <main>
+    <h2 class="section-title" id="gridTitle">كل الكتب</h2>
+    <div id="grid" class="grid"></div>
+    <p id="empty" class="empty hidden">لا توجد كتب مطابقة 📭</p>
+  </main>
+
+  <footer class="foot">صُنع بحب للقرّاء • تُحفظ مفضلتك وتقدّمك في جهازك</footer>
+</div>
+
+<!-- ============ القارئ ============ -->
+<div id="reader" class="view">
+  <div class="topbar" id="topbar">
+    <button id="rBack" class="icon-btn" aria-label="رجوع">➜</button>
+    <div class="rtitle" id="rTitle"></div>
+    <button id="rBookmark" class="icon-btn" aria-label="علامة">🔖</button>
+    <button id="rMenu" class="icon-btn" aria-label="الإعدادات">Aa</button>
+  </div>
+
+  <div class="stage" id="stage">
+    <div class="book" id="book">
+      <div class="page-under" id="pageUnder"></div>
+      <div class="shade" id="shade"></div>
+      <div class="leaf" id="leaf"></div>
+    </div>
+    <div class="edge-hint left" id="hintL"></div>
+    <div class="edge-hint right" id="hintR"></div>
+  </div>
+
+  <div class="bottombar" id="bottombar">
+    <button id="rToc" class="icon-btn" aria-label="الفهرس">☰</button>
+    <input type="range" id="slider" min="1" max="1" value="1">
+    <span id="pageNo" class="pageno">1 / 1</span>
+  </div>
+
+  <!-- الإعدادات -->
+  <div id="sheetSettings" class="sheet hidden">
+    <div class="sheet-body">
+      <h3>إعدادات القراءة</h3>
+      <div class="row"><span>حجم الخط</span>
+        <div class="seg"><button id="fMinus">أ-</button><button id="fPlus">أ+</button></div></div>
+      <div class="row"><span>الخلفية</span>
+        <div class="seg" id="themeSeg">
+          <button data-t="paper">ورق</button><button data-t="sepia">سيبيا</button><button data-t="dark">ليلي</button>
+        </div></div>
+      <div class="row"><span>صوت قلب الصفحة</span>
+        <div class="seg"><button id="soundBtn">تشغيل</button></div></div>
+      <button class="close-btn" data-close>تم</button>
+    </div>
+  </div>
+
+  <!-- الفهرس والعلامات -->
+  <div id="sheetToc" class="sheet hidden">
+    <div class="sheet-body">
+      <h3>الفهرس</h3>
+      <div id="tocList" class="toc"></div>
+      <h3 class="mt">العلامات المرجعية</h3>
+      <div id="bmList" class="toc"></div>
+      <button class="close-btn" data-close>إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="js/books-ar.js"></script>
+<script src="js/books-ar2.js"></script>
+<script src="js/books-ar3.js"></script>
+<script src="js/books-en.js"></script>
+<script src="js/books-en2.js"></script>
+<script src="js/library.js"></script>
+<script src="js/reader-pages.js"></script>
+<script src="js/reader.js"></script>
+<script src="js/reader-ui.js"></script>
+</body>
+</html>
